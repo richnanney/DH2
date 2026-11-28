@@ -152,18 +152,11 @@ export const Rulesets: import('../../../sim/dex-formats').ModdedFormatDataTable 
 				}
 			}
 		},
-		onAnyInvulnerability(target, source, move) {
-			this.add('-message', `onAnyInvulnerability check`);
-			this.add('-message', `target: ${target.name} source: ${source.name} move: ${move.name}`);
-			if (move && source.hasType("Dark")) return 0;
-		},
-		onAnyAccuracy(accuracy, target, source, move) {
-			this.add('-message', `onAnyAccuracy check`);
-			this.add('-message', `accuracy: ${accuracy} target: ${target.name} source: ${source.name} move: ${move.name}`);
-			if (move && source.hasType("Dark")) {
+		onTryHit(source, target, move) {
+			if (target.hasType('Dark') && move.ohko) {
+				this.add('-message', `${move.name} is being used by a Dark type and won't miss! Jackpot!`)
 				return true;
 			}
-			return accuracy;
 		},
 		onModifyAccuracy(relayVar, target, source, move) {
 			if (source.hasType('Dark')) {
