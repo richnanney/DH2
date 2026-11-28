@@ -150,7 +150,12 @@ export const Rulesets: import('../../../sim/dex-formats').ModdedFormatDataTable 
 					this.add('-message', `${move.name} is a little luckier thanks to the gym effect!`);
 					move.self.chance *= 2;
 				}
-				move.accuracy = true;
+			}
+		},
+		onAnyAccuracy(accuracy, target, source, move) {
+			if (source.hasType('Dark')) {
+				if (move.accuracy != 100) {this.add('-message', `${move.name} is being used by a Dark type and won't miss!`)};
+				return true;
 			}
 		},
 	},
