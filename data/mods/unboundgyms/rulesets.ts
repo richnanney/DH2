@@ -155,7 +155,7 @@ export const Rulesets: import('../../../sim/dex-formats').ModdedFormatDataTable 
 		onTryHit(source, target, move) {
 			if (target.hasType('Dark') && move.ohko) {
 				this.add('-message', `${move.name} is being used by a Dark type and won't miss! Jackpot!`)
-				return true;
+				move.accuracy = 500;
 			}
 		},
 		onModifyAccuracy(relayVar, target, source, move) {
