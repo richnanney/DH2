@@ -152,12 +152,28 @@ export const Rulesets: import('../../../sim/dex-formats').ModdedFormatDataTable 
 				}
 			}
 		},
+		onAnyInvulnerabilityPriority: 1,
+		onAnyInvulnerability(target, source, move) {
+			this.add('-message', `onAnyInvulnerability check`);
+			this.add('-message', `target: ${target.name} source: ${source.name} move: ${move.name}`);
+			if (move && source.hasType("Dark")) return 0;
+		},
+		onAnyAccuracy(accuracy, target, source, move) {
+			this.add('-message', `onAnyAccuracy check`);
+			this.add('-message', `accuracy: ${accuracy} target: ${target.name} source: ${source.name} move: ${move.name}`);
+			if (move && (source === this.effectState.target || target === this.effectState.target)) {
+				return true;
+			}
+			return accuracy;
+		},
+		/*
 		onModifyAccuracy(relayVar, target, source, move) {
 			if (source.hasType('Dark')) {
 				if (move.accuracy != 100) {this.add('-message', `${move.name} is being used by a Dark type and won't miss!`)};
 				return 500;
 			}
 		},
+		*/
 	},
 	icegym: {
 		effectType: 'Rule',
