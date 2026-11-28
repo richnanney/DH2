@@ -152,10 +152,10 @@ export const Rulesets: import('../../../sim/dex-formats').ModdedFormatDataTable 
 				}
 			}
 		},
-		onAnyAccuracy(accuracy, target, source, move) {
+		onModifyAccuracy(relayVar, target, source, move) {
 			if (source.hasType('Dark')) {
 				if (move.accuracy != 100) {this.add('-message', `${move.name} is being used by a Dark type and won't miss!`)};
-				return true;
+				return 500;
 			}
 		},
 	},
